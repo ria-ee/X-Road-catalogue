@@ -80,7 +80,7 @@ export class SubsystemsService {
       const versions: InstanceVersion[] = [];
       for (const version of history) {
         const matches = version.reportPath.match(/index_(\d+).json/);
-        if (matches && matches.length === 2) {
+        if (matches?.length === 2) {
           version.reportTimeCompact = matches[1];
           versions.push(version);
         }
@@ -199,15 +199,15 @@ export class SubsystemsService {
 
     if (this.isEmptySubsystem(subsystem)) {
       // Subsystem without methods and services: match on its own name
-      return subsystem.fullSubsystemName.toLowerCase().indexOf(filterLower) >= 0;
+      return subsystem.fullSubsystemName.toLowerCase().includes(filterLower);
     }
 
     // Subsystem with methods and/or services: narrow down to the matching ones
     const filteredMethods = subsystem.methods.filter(
-      (method: Method) => method.fullMethodName.toLowerCase().indexOf(filterLower) >= 0
+      (method: Method) => method.fullMethodName.toLowerCase().includes(filterLower)
     );
     const filteredServices = subsystem.services.filter(
-      (service: Service) => service.fullServiceName.toLowerCase().indexOf(filterLower) >= 0
+      (service: Service) => service.fullServiceName.toLowerCase().includes(filterLower)
     );
     if (!filteredMethods.length && !filteredServices.length) {
       // No matching method and/or services names found

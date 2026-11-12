@@ -71,8 +71,8 @@ export class SubsystemListComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   isPartialList(): boolean {
-    const limit = parseInt(this.subsystemsService.getLimit(), 10);
-    if (isNaN(limit)) {
+    const limit = Number.parseInt(this.subsystemsService.getLimit(), 10);
+    if (Number.isNaN(limit)) {
       // limit is "all" (or some faulty string)
       return false;
     } else if (this.filteredSubsystems.value.length < limit) {
@@ -99,14 +99,6 @@ export class SubsystemListComponent implements OnInit, AfterViewInit, OnDestroy 
     this.search.setLimit('all');
   }
 
-  isIE() {
-    const ua = window.navigator.userAgent;
-    if (ua.indexOf('MSIE ') >= 0 || ua.indexOf('Trident/') >= 0) {
-      return true;
-    }
-    return false;
-  }
-
   ngOnInit() {
     // Reset message on page load
     this.message = '';
@@ -124,7 +116,7 @@ export class SubsystemListComponent implements OnInit, AfterViewInit, OnDestroy 
       this.message = '';
 
       // Redirect to default instance if instance is empty or invalid
-      if (this.subsystemsService.getInstances().indexOf(params.instance) < 0) {
+      if (!this.subsystemsService.getInstances().includes(params.instance)) {
         this.router.navigateByUrl('/' + this.subsystemsService.getDefaultInstance(), { replaceUrl: true });
         return;
       }
