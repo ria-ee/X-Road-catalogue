@@ -67,19 +67,19 @@ describe('SubsystemItemComponent', () => {
   });
 
   it('should preview methods', () => {
-    expect(component.getMethodsPreview().length).toBe(0);
+    expect(component.getMethodsPreview()).toHaveLength(0);
     for (let i = 0; i < PREVIEW_SIZE + 10; i++) {
       component.subsystem.methods.push(new Method());
     }
-    expect(component.getMethodsPreview().length).toBe(PREVIEW_SIZE);
+    expect(component.getMethodsPreview()).toHaveLength(PREVIEW_SIZE);
   });
 
   it('should preview services', () => {
-    expect(component.getServicesPreview().length).toBe(0);
+    expect(component.getServicesPreview()).toHaveLength(0);
     for (let i = 0; i < PREVIEW_SIZE + 10; i++) {
       component.subsystem.services.push(new Service());
     }
-    expect(component.getServicesPreview().length).toBe(PREVIEW_SIZE);
+    expect(component.getServicesPreview()).toHaveLength(PREVIEW_SIZE);
   });
 
   it('should calculate methods not in preview', () => {

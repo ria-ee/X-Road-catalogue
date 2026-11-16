@@ -208,8 +208,8 @@ describe('SubsystemsService', () => {
     service.setInstance('EE');
     // Waiting for asynchronous work
     await Promise.resolve();
-    expect(longHistory.length).toBe(config.getConfig('HISTORY_LIMIT') + 1);
-    expect(service.instanceVersionsSubject.value.length).toEqual(config.getConfig('HISTORY_LIMIT'));
+    expect(longHistory).toHaveLength(config.getConfig('HISTORY_LIMIT') + 1);
+    expect(service.instanceVersionsSubject.value).toHaveLength(config.getConfig('HISTORY_LIMIT'));
 
   });
 
@@ -455,7 +455,7 @@ describe('SubsystemsService', () => {
     service.setFilter('MEMBER');
     // Waiting for a debounce time to apply filter
     await new Promise(resolve => setTimeout(resolve, filterUpdateTime));
-    expect(service.filteredSubsystemsSubject.value.length).toEqual(config.getConfig('DEFAULT_LIMIT'));
+    expect(service.filteredSubsystemsSubject.value).toHaveLength(config.getConfig('DEFAULT_LIMIT'));
   });
 
   it('should set limit', () => {
@@ -476,20 +476,20 @@ describe('SubsystemsService', () => {
     service.subsystemsSubject.next(sourceSubsystems as unknown as Subsystem[]);
 
     service.setLimit('all');
-    expect(service.filteredSubsystemsSubject.value.length).toEqual(51);
+    expect(service.filteredSubsystemsSubject.value).toHaveLength(51);
 
     service.setLimit('50');
-    expect(service.filteredSubsystemsSubject.value.length).toEqual(50);
+    expect(service.filteredSubsystemsSubject.value).toHaveLength(50);
 
     service.setLimit('20');
-    expect(service.filteredSubsystemsSubject.value.length).toEqual(20);
+    expect(service.filteredSubsystemsSubject.value).toHaveLength(20);
 
     service.setLimit('10');
-    expect(service.filteredSubsystemsSubject.value.length).toEqual(10);
+    expect(service.filteredSubsystemsSubject.value).toHaveLength(10);
 
     // Should set default limit of 10
     service.setLimit('5');
-    expect(service.filteredSubsystemsSubject.value.length).toEqual(10);
+    expect(service.filteredSubsystemsSubject.value).toHaveLength(10);
   });
 
   it('getLimit should work', () => {

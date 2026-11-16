@@ -50,7 +50,7 @@ export class LanguagesService {
 
   setLang(lang: string): void {
     this.selectedLang = lang;
-    if (window && window.localStorage) {
+    if (window?.localStorage) {
       window.localStorage.setItem('lang', this.selectedLang);
     }
     this.translate.use(this.config.getConfig('LANGUAGES')[this.selectedLang]);

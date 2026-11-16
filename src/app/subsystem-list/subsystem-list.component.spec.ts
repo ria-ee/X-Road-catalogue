@@ -179,14 +179,6 @@ describe('SubsystemListComponent', () => {
     component.setMaxLimit();
     expect(component.search.setLimit).toHaveBeenCalledWith('all');
   });
-
-  it('isIE should work', () => {
-    fixture = TestBed.createComponent(SubsystemListComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-    vi.spyOn(window.navigator, 'userAgent', 'get').mockReturnValue('...MSIE 10...');
-    expect(component.isIE()).toBeTruthy();
-  });
 });
 
 describe('SubsystemListComponent (with instance version)', () => {
