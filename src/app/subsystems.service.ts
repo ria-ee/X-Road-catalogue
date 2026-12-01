@@ -55,6 +55,13 @@ export class SubsystemsService {
     if (this.subsystemsSubject.value.length) {
       this.subsystemsSubject.next([]);
     }
+    if (this.instanceVersion && !/^\d{14}$/.test(this.instanceVersion)) {
+      // Catalogue versions are named index_<yyyyMMddHHmmss>.json, nothing else is requested.
+      // Result is the same as for a missing version.
+      this.emitWarning('service.dataLoadingError');
+      this.updateFiltered();
+      return;
+    }
     this.http.get<Subsystem[]>(
       this.apiUrlBase + (this.instanceVersion ? 'index_' + this.instanceVersion + '.json' : this.config.getConfig('API_SERVICE'))
     ).pipe(
