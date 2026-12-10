@@ -142,10 +142,36 @@ describe('SubsystemsService', () => {
     // No filters yet
     expect(service.filteredSubsystemsSubject.value).toEqual(expectedSubsystems);
 
-    service.setInstance('EE', '12345');
+    service.setInstance('EE', '20190415080141');
     // Waiting for asynchronous work
     await Promise.resolve();
-    expect(httpClientSpy.get).toHaveBeenCalledWith('https://www.x-tee.ee/catalogue/EE/wsdls/index_12345.json');
+    expect(httpClientSpy.get).toHaveBeenCalledWith('https://www.x-tee.ee/catalogue/EE/wsdls/index_20190415080141.json');
+  });
+
+  it('should not request instance version that is not a catalogue version', () => {
+    const invalidVersions = [
+      '/../EE/GOV/MEMBER/SYSTEM/0.wsdl?',
+      '/../../../api/catalogue/v1/file/1#',
+      '12345',
+      '20190415080141.json?',
+      '20190415080141\n'
+    ];
+    const warnings: string[] = [];
+    service.warnings.subscribe(warning => { warnings.push(warning); });
+    // Disabling updateInstanceVersions()
+    service.updateInstanceVersions = () => {/* do nothing */};
+
+    for (const version of invalidVersions) {
+      // Setting value to test resetting of values
+      service.subsystemsSubject.next([new Subsystem()]);
+      service.filteredSubsystemsSubject.next([new Subsystem()]);
+
+      service.setInstance('EE', version);
+      expect(service.subsystemsSubject.value).toEqual([]);
+      expect(service.filteredSubsystemsSubject.value).toEqual([]);
+    }
+    expect(httpClientSpy.get).not.toHaveBeenCalled();
+    expect(warnings).toEqual(invalidVersions.map(() => 'service.dataLoadingError'));
   });
 
   it('should set instance on HTTP ERROR', async () => {
